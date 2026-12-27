@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jugos Veracruz - Menú Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="badge-welcome">¡Buen sabor en cada antojo!</span>
+            <h1>JUGOS VERACRUZ</h1>
+            <p>Jugos Naturales, Licuados, Antojos y Platillos</p>
+            <p class="hero-hours"><i class="fa-regular fa-clock"></i> Horario: 6:00 AM a 6:00 PM</p>
+        </div>
+    </header>
+
+    <nav class="menu-tabs">
+        <button type="button" class="tab-btn active" onclick="switchMenu('jugos', this)">
+            <i class="fa-solid fa-glass-water"></i> Jugos & Bebidas
+        </button>
+        <button type="button" class="tab-btn tab-accent" onclick="switchMenu('platillos', this)">
+            <i class="fa-solid fa-utensils"></i> Platillos & Antojos
+        </button>
+    </nav>
+
+    <main class="container">
+        <section id="menu-jugos" class="section-container active">
+            <div class="showcase-box">
+                <div class="showcase-img-container">
+                    <img id="showcase-jugo-img" src="img/jugo-verde.jpg" alt="Jugo Verde">
+                </div>
+                <div class="showcase-info">
+                    <span class="showcase-badge"><i class="fa-solid fa-leaf"></i> Natural y Fresco</span>
+                    <h2 id="showcase-jugo-titulo">Jugo Verde</h2>
+                    <span class="price-tag" id="showcase-jugo-precio">$25 MXN</span>
+                    <p id="showcase-jugo-desc">Apio, piña, pepino, espinaca y nopal. 100% natural.</p>
+                </div>
+            </div>
+            <div class="items-grid" id="grid-jugos"></div>
+        </section>
+
+        <section id="menu-platillos" class="section-container">
+            <div class="showcase-box showcase-accent">
+                <div class="showcase-img-container">
+                    <img id="showcase-platillo-img" src="img/molletes.jpg" alt="Molletes con Chorizo">
+                </div>
+                <div class="showcase-info">
+                    <span class="showcase-badge badge-accent">
+                        <i class="fa-solid fa-fire-flame-curved"></i> Preparado al momento
+                    </span>
+                    <h2 id="showcase-platillo-titulo">Molletes con Chorizo</h2>
+                    <span class="price-tag" id="showcase-platillo-precio">$50 MXN</span>
+                    <p id="showcase-platillo-desc">Bolillo tostado con frijoles, queso gratinado, chorizo y pico de gallo.</p>
+                </div>
+            </div>
+            <div class="items-grid" id="grid-platillos"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-brand">JUGOS VERACRUZ</div>
+        <p class="footer-address">
+            <i class="fa-solid fa-location-dot"></i>
+            Calle 5 de Mayo, adelante del Módulo de Vigilancia
+        </p>
+        <p class="footer-phone">
+            <i class="fa-solid fa-phone"></i> 55 3711 0412
+        </p>
+        <p class="footer-note">© 2026 Jugos Veracruz. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const jugosData = [
+            { id: 'verde', titulo: 'Jugo Verde', desc: 'Apio, piña, pepino, espinaca y nopal. 100% natural.', precio: '$25 MXN', img: 'img/jugo-verde.jpg' },
+            { id: 'betabel', titulo: 'Jugo de Betabel', desc: 'Betabel fresco recién extraído con un toque de naranja.', precio: '$25 MXN', img: 'img/jugo-betabel.jpg' },
+            { id: 'naranja', titulo: 'Jugo de Naranja', desc: '100% natural, exprimido al momento.', precio: '$25 MXN', img: 'img/jugo-naranja.jpg' },
+            { id: 'fresa', titulo: 'Licuado de Fresa y Plátano', desc: 'Fresas naturales y plátano con leche cremosa y canela.', precio: '$35 MXN', img: 'img/licuado-fresa.jpg' },
+            { id: 'esquimo', titulo: 'Esquimos', desc: 'Cremosos y espumosos en sabores Fresa, Chocolate, Vainilla, Nuez y Café.', precio: '$35 MXN', img: 'img/esquimo.jpg' },
+            { id: 'coctel', titulo: 'Coctel de Fruta', desc: 'Fruta fresca de temporada con coco rallado, queso fresco y miel.', precio: '$50 MXN', img: 'img/coctel-fruta.jpg' },
+            { id: 'bolis', titulo: 'Bolis Gourmet', desc: 'Cremosos y artesanales de fresa, chocolate, mango, galleta y más.', precio: '$25 MXN', img: 'img/bolis.jpg' }
+        ];
+
+        const platillosData = [
+            { id: 'molletes', titulo: 'Molletes con Chorizo', desc: 'Bolillo tostado con frijoles, queso gratinado, chorizo y pico de gallo.', precio: '$50 MXN', img: 'img/molletes.jpg' },
+            { id: 'burritos', titulo: 'Burritos', desc: 'Tortilla de harina rellena de pierna, salchicha, chorizo o pollo con frijoles y queso.', precio: '$50 MXN', img: 'img/burritos.jpg' },
+            { id: 'chapata', titulo: 'Chapata de Pollo', desc: 'Pan chapata tostado con pollo asado, queso, aguacate y verduras.', precio: '$70 MXN', img: 'img/chapata.jpg' },
+            { id: 'ensalada', titulo: 'Ensaladas', desc: 'Mezcla fresca de lechuga, jitomate cherry, pepino, aguacate, queso fresco y aderezo.', precio: '$65 MXN', img: 'img/ensalada.jpg' },
+            { id: 'huevos', titulo: 'Huevos al Gusto', desc: 'Preparados con chorizo, jitomate y chile, acompañados de frijoles refritos y tortillas.', precio: '$55 MXN', img: 'img/huevos-gusto.jpg' },
+            { id: 'salsa-macha', titulo: 'Salsa Macha', desc: 'Artesanal en aceite con chiles secos, cacahuate, ajonjolí y ajo.', precio: '$30 MXN', img: 'img/salsa-macha.jpg' }
+        ];
+
+        function renderGrid(data, gridId, prefix, selectedClass) {
+            const grid = document.getElementById(gridId);
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            data.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `item-card ${index === 0 ? selectedClass : ''}`;
+                card.onclick = () => selectItem(item, card, gridId, prefix, selectedClass);
+                card.innerHTML = `
+                    <img src="${item.img}" alt="${item.titulo}" class="item-thumb">
+                    <div class="item-text">
+                        <h3>${item.titulo}</h3>
+                        <p class="item-desc">${item.desc}</p>
+                        <div class="item-meta">
+                            <span class="item-price">${item.precio}</span>
+                            <span class="tap-indicator"><i class="fa-solid fa-hand-pointer"></i> Ver</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectItem(item, cardEl, gridId, prefix, selectedClass) {
+            document.querySelectorAll(`#${gridId} .item-card`).forEach(c => c.classList.remove(selectedClass));
+            cardEl.classList.add(selectedClass);
+
+            const img = document.getElementById(`showcase-${prefix}-img`);
+            if (img) {
+                img.style.opacity = '0.3';
+                setTimeout(() => {
+                    img.src = item.img;
+                    img.alt = item.titulo;
+                    img.style.opacity = '1';
+                }, 150);
+            }
+
+            const titulo = document.getElementById(`showcase-${prefix}-titulo`);
+            const precio = document.getElementById(`showcase-${prefix}-precio`);
+            const desc = document.getElementById(`showcase-${prefix}-desc`);
+            if (titulo) titulo.textContent = item.titulo;
+            if (precio) precio.textContent = item.precio;
+            if (desc) desc.textContent = item.desc;
+
+            const sectionId = prefix === 'jugo' ? 'menu-jugos' : 'menu-platillos';
+            const showcase = document.querySelector(`#${sectionId} .showcase-box`);
+            if (showcase) {
+                showcase.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function switchMenu(menuType, tabBtn) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (tabBtn) tabBtn.classList.add('active');
+
+            document.querySelectorAll('.section-container').forEach(sec => sec.classList.remove('active'));
+            const targetSection = document.getElementById(`menu-${menuType}`);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+        }
+
+        renderGrid(jugosData, 'grid-jugos', 'jugo', 'selected');
+        renderGrid(platillosData, 'grid-platillos', 'platillo', 'selected-accent');
+    </script>
+</body>
+</html>
